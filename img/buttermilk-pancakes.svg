@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe0e8"/><stop offset=".62" stop-color="#e6f2f3"/><stop offset=".62" stop-color="#c79a6b"/><stop offset="1" stop-color="#a7774a"/>
+    </linearGradient>
+    <linearGradient id="cake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9b15e"/><stop offset=".5" stop-color="#f6d9a2"/><stop offset="1" stop-color="#c8833a"/>
+    </linearGradient>
+    <linearGradient id="syrup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a4f12"/><stop offset="1" stop-color="#c46d1d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="500" rx="300" ry="62" fill="#000" opacity=".18"/>
+  <ellipse cx="400" cy="485" rx="290" ry="58" fill="#f9f6f0"/>
+  <ellipse cx="400" cy="478" rx="240" ry="40" fill="#ece6dc"/>
+  <g>
+    <rect x="200" y="420" width="400" height="48" rx="24" fill="url(#cake)"/>
+    <rect x="210" y="378" width="384" height="48" rx="24" fill="url(#cake)"/>
+    <rect x="196" y="336" width="400" height="48" rx="24" fill="url(#cake)"/>
+    <rect x="214" y="294" width="380" height="48" rx="24" fill="url(#cake)"/>
+    <rect x="204" y="252" width="392" height="48" rx="24" fill="url(#cake)"/>
+    <ellipse cx="400" cy="258" rx="194" ry="34" fill="#d99a4b"/>
+    <ellipse cx="400" cy="254" rx="180" ry="28" fill="#e7ad5d"/>
+  </g>
+  <path d="M250 250c40-26 260-30 300 0 10 8-4 16-14 18-6 30-12 60-6 84 4 14-16 14-18 0-6-30-4-56-12-76-40 6-120 6-170 2-8 26-4 70-10 100-2 14-20 12-18-2 4-32 8-70 2-100-30-6-60-14-54-26z" fill="url(#syrup)" opacity=".92"/>
+  <path d="M300 244c50-10 160-12 210-2" stroke="#e59a4c" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>
+  <g>
+    <rect x="352" y="206" width="96" height="44" rx="8" fill="#fff3b0"/>
+    <path d="M352 206h96l-10-12h-76z" fill="#fff8cf"/>
+    <rect x="364" y="214" width="40" height="8" rx="4" fill="#fffbe6"/>
+  </g>
+  <g fill="#3b4aa0"><circle cx="590" cy="478" r="14"/><circle cx="618" cy="490" r="13"/><circle cx="602" cy="500" r="12"/><circle cx="190" cy="488" r="13"/></g>
+  <g fill="#c0203a"><path d="M640 460c18-4 30 10 24 26-6 14-26 18-34 4-6-12-2-26 10-30z"/><path d="M160 470c16-6 30 6 26 22-4 14-24 18-32 6-6-12-6-24 6-28z"/></g>
+  <g fill="#5d9c3c"><path d="M648 458l-6-12 14 6zM168 466l-4-12 12 8z"/></g>
+</svg>

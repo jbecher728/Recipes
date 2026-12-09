@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recipe</title>
+<meta name="theme-color" content="#2a1d14">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="bar"><a href="./">&larr; All recipes</a><a href="https://jbecher728.github.io/Harbor/">Harbor</a></nav>
+<div id="page"></div>
+
+<script src="recipes.js"></script>
+<script>
+/* One page for every recipe; which one comes from ?id= (see recipes.js). */
+const id = new URLSearchParams(location.search).get("id");
+const r = RECIPES.find(x => x.id === id);
+const page = document.getElementById("page");
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const mins = m => m >= 60 ? Math.floor(m / 60) + " hr" + (m % 60 ? " " + (m % 60) + " min" : "") : m + " min";
+
+/* Saved checkmarks (per recipe, this browser only). */
+const KEY = "recipes:" + id;
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
+
+/* Turn 0.333 into "1/3", 1.5 into "1 1/2". Counts of whole things round to halves. */
+const FR = [[0,""],[1/8,"⅛"],[1/4,"¼"],[1/3,"⅓"],[3/8,"⅜"],[1/2,"½"],[5/8,"⅝"],[2/3,"⅔"],[3/4,"¾"],[7/8,"⅞"],[1,""]];
+function fmt(n, unit) {
+  if (unit === "oz" || unit === "g" || unit === "ml") return String(Math.round(n));
+  let whole = Math.floor(n), rest = n - whole, best = FR[0];
+  for (const f of FR) if (Math.abs(rest - f[0]) < Math.abs(rest - best[0])) best = f;
+  if (best[0] === 1) { whole += 1; best = FR[0]; }
+  if (!whole && !best[1]) return "⅛";
+  return (whole ? whole : "") + best[1];
+}
+const UNIT = { cup: ["cup","cups"], tbsp: ["tbsp","tbsp"], tsp: ["tsp","tsp"], lb: ["lb","lb"], oz: ["oz","oz"] };
+
+if (!r) {
+  page.append(el("p", "missing", "That recipe isn't here. Head back to all recipes."));
+} else {
+  document.title = r.name + " · Recipes";
+  let servings = r.servings;
+
+  const hero = el("div", "hero"); const hi = el("img"); hi.src = r.img; hi.alt = r.name; hero.append(hi);
+  const sheet = el("article", "sheet");
+  sheet.append(el("span", "tag", r.category), el("h1", null, r.name), el("p", "about", r.about));
+
+  const stats = el("dl", "stats");
+  for (const [k, v] of [["Prep", mins(r.prep)], ["Cook", mins(r.cook)], ["Total", mins(r.prep + r.cook)]]) {
+    const d = el("div"); d.append(el("dt", null, k), el("dd", null, v)); stats.append(d);
+  }
+  sheet.append(stats);
+
+  /* Actions: keep screen awake while cooking, reset checks, print. */
+  const actions = el("div", "actions");
+  let lock = null;
+  if ("wakeLock" in navigator) {
+    const awake = el("button", "btn", "Keep screen on"); awake.type = "button"; awake.setAttribute("aria-pressed", "false");
+    awake.onclick = async () => {
+      try {
+        if (lock) { await lock.release(); lock = null; }
+        else { lock = await navigator.wakeLock.request("screen"); lock.addEventListener("release", () => { lock = null; awake.setAttribute("aria-pressed", "false"); }); }
+      } catch (e) { lock = null; }
+      awake.setAttribute("aria-pressed", String(!!lock));
+    };
+    actions.append(awake);
+  }
+  const reset = el("button", "btn", "Clear checkmarks"); reset.type = "button";
+  reset.onclick = () => { saved = {}; save(); drawIngredients(); drawSteps(); };
+  const print = el("button", "btn", "Print"); print.type = "button"; print.onclick = () => window.print();
+  actions.append(reset, print);
+  sheet.append(actions);
+
+  /* Ingredients with a servings dial. */
+  const ingHead = el("h2", "sec"); ingHead.append(el("span", null, "Ingredients"));
+  const serv = el("div", "serv");
+  const minus = el("button", null, "−"); minus.type = "button"; minus.setAttribute("aria-label", "Fewer servings");
+  const plus = el("button", null, "+"); plus.type = "button"; plus.setAttribute("aria-label", "More servings");
+  const out = el("output"); out.setAttribute("aria-live", "polite");
+  serv.append(el("span", null, "Serves"), minus, out, plus);
+  ingHead.append(serv);
+  const yieldP = el("p", "yield");
+  const ingBox = el("div");
+  sheet.append(ingHead, yieldP, ingBox);
+  minus.onclick = () => { if (servings > 1) { servings--; drawIngredients(); } };
+  plus.onclick = () => { if (servings < 48) { servings++; drawIngredients(); } };
+
+  function drawIngredients() {
+    out.textContent = servings;
+    const scale = servings / r.servings;
+    yieldP.textContent = scale === 1 ? (r.yields ? "Makes " + r.yields + "." : "") : "Amounts adjusted from the original " + r.servings + " servings.";
+    yieldP.hidden = !yieldP.textContent;
+    ingBox.innerHTML = "";
+    r.ingredients.forEach((g, gi) => {
+      if (g.group) ingBox.append(el("h3", "grp", g.group));
+      const ul = el("ul", "ing");
+      g.items.forEach((it, ii) => {
+        const key = "i" + gi + "-" + ii;
+        const li = el("li"); const lab = el("label"); const cb = el("input"); cb.type = "checkbox"; cb.checked = !!saved[key];
+        cb.onchange = () => { saved[key] = cb.checked; save(); };
+        const txt = el("span");
+        if (it.q != null) {
+          const n = it.q * scale;
+          const u = UNIT[it.unit] ? " " + UNIT[it.unit][n > 1 ? 1 : 0] : (it.unit ? " " + it.unit : "");
+          txt.append(el("span", "amt", fmt(n, it.unit) + u), " ");
+        }
+        txt.append(it.item);
+        if (it.note) txt.append(el("span", "note", ", " + it.note));
+        lab.append(cb, txt); li.append(lab); ul.append(li);
+      });
+      ingBox.append(ul);
+    });
+  }
+
+  /* Steps: tap to mark done. */
+  sheet.append(el("h2", "sec", "Instructions"), el("p", "hint", "Tap a step to mark it done."));
+  const ol = el("ol", "steps"); sheet.append(ol);
+  function drawSteps() {
+    ol.innerHTML = "";
+    r.steps.forEach((s, i) => {
+      const key = "s" + i; const li = el("li", saved[key] ? "done" : "", s);
+      li.tabIndex = 0; li.setAttribute("role", "checkbox"); li.setAttribute("aria-checked", String(!!saved[key]));
+      const toggle = () => { saved[key] = !saved[key]; save(); li.classList.toggle("done", saved[key]); li.setAttribute("aria-checked", String(saved[key])); };
+      li.onclick = toggle;
+      li.onkeydown = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); } };
+      ol.append(li);
+    });
+  }
+
+  if (r.tips && r.tips.length) {
+    sheet.append(el("h2", "sec", "Tips"));
+    const ul = el("ul", "tips"); r.tips.forEach(t => ul.append(el("li", null, t))); sheet.append(ul);
+  }
+
+  page.append(hero, sheet);
+  drawIngredients(); drawSteps();
+}
+</script>
+</body>
+</html>

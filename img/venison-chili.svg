@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <pattern id="check" width="80" height="80" patternUnits="userSpaceOnUse">
+      <rect width="80" height="80" fill="#f4efe6"/>
+      <rect width="40" height="40" fill="#c8453a" opacity=".85"/>
+      <rect x="40" y="40" width="40" height="40" fill="#c8453a" opacity=".85"/>
+      <rect x="40" width="40" height="40" fill="#e09a90"/>
+      <rect y="40" width="40" height="40" fill="#e09a90"/>
+    </pattern>
+    <radialGradient id="chili" cx=".45" cy=".4" r=".65">
+      <stop offset="0" stop-color="#a8381f"/><stop offset=".7" stop-color="#7d2512"/><stop offset="1" stop-color="#5a1a0c"/>
+    </radialGradient>
+    <radialGradient id="bowl" cx=".4" cy=".35" r=".7">
+      <stop offset="0" stop-color="#f2e6d0"/><stop offset="1" stop-color="#c9b48f"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="#6b4529"/>
+  <g opacity=".25" stroke="#3e2512" stroke-width="3" fill="none">
+    <path d="M0 80 Q200 60 400 90 T800 70"/><path d="M0 200 Q250 180 500 210 T800 190"/>
+    <path d="M0 330 Q200 310 420 340 T800 320"/><path d="M0 470 Q260 450 520 480 T800 460"/>
+  </g>
+  <rect x="80" y="40" width="640" height="520" rx="10" fill="url(#check)" transform="rotate(-8 400 300)"/>
+  <ellipse cx="410" cy="318" rx="250" ry="245" fill="#000" opacity=".25"/>
+  <circle cx="400" cy="300" r="245" fill="url(#bowl)"/>
+  <circle cx="400" cy="300" r="205" fill="#b39b74"/>
+  <circle cx="400" cy="300" r="198" fill="url(#chili)"/>
+  <g fill="#4a120a">
+    <ellipse cx="300" cy="230" rx="16" ry="10" transform="rotate(30 300 230)"/>
+    <ellipse cx="470" cy="210" rx="16" ry="10" transform="rotate(-20 470 210)"/>
+    <ellipse cx="520" cy="350" rx="16" ry="10" transform="rotate(60 520 350)"/>
+    <ellipse cx="290" cy="380" rx="16" ry="10" transform="rotate(-40 290 380)"/>
+    <ellipse cx="380" cy="430" rx="16" ry="10" transform="rotate(10 380 430)"/>
+    <ellipse cx="250" cy="300" rx="16" ry="10" transform="rotate(80 250 300)"/>
+  </g>
+  <g fill="#1d1410">
+    <ellipse cx="350" cy="190" rx="11" ry="7" transform="rotate(15 350 190)"/>
+    <ellipse cx="540" cy="280" rx="11" ry="7" transform="rotate(-35 540 280)"/>
+    <ellipse cx="460" cy="440" rx="11" ry="7" transform="rotate(45 460 440)"/>
+    <ellipse cx="240" cy="350" rx="11" ry="7"/>
+    <ellipse cx="330" cy="460" rx="11" ry="7" transform="rotate(-20 330 460)"/>
+  </g>
+  <g fill="#6e2a18">
+    <circle cx="330" cy="300" r="9"/><circle cx="420" cy="380" r="8"/><circle cx="480" cy="260" r="7"/>
+    <circle cx="560" cy="320" r="8"/><circle cx="270" cy="260" r="7"/><circle cx="400" cy="200" r="8"/>
+  </g>
+  <g stroke="#f0a92b" stroke-width="7" stroke-linecap="round">
+    <path d="M360 270l40 14"/><path d="M380 250l30 30"/><path d="M430 300l36-8"/><path d="M350 320l30 22"/>
+    <path d="M440 260l-10 36"/><path d="M400 330l40 6"/><path d="M330 290l12 34"/><path d="M460 330l20 26"/>
+  </g>
+  <path d="M440 250c30-22 80-14 88 18 8 30-20 52-50 50-34-2-62-36-38-68z" fill="#fbf8f1"/>
+  <path d="M462 262c18-8 40-2 44 14" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <g fill="#5fa04a">
+    <circle cx="380" cy="300" r="7"/><circle cx="420" cy="280" r="6"/><circle cx="470" cy="340" r="7"/>
+    <circle cx="360" cy="350" r="6"/><circle cx="500" cy="310" r="6"/><circle cx="410" cy="240" r="6"/>
+    <circle cx="310" cy="260" r="5"/><circle cx="440" cy="400" r="6"/>
+  </g>
+  <g fill="#e4f2d4"><circle cx="380" cy="300" r="3"/><circle cx="470" cy="340" r="3"/><circle cx="410" cy="240" r="2.5"/></g>
+  <g transform="rotate(-30 640 470)">
+    <rect x="560" y="455" width="230" height="26" rx="13" fill="#d9d9d9"/>
+    <ellipse cx="560" cy="468" rx="42" ry="28" fill="#c4c4c4"/>
+  </g>
+</svg>

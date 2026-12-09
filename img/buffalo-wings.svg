@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="w" cx=".4" cy=".35" r=".7">
+      <stop offset="0" stop-color="#f27a2e"/><stop offset=".6" stop-color="#d2441a"/><stop offset="1" stop-color="#9c2a0e"/>
+    </radialGradient>
+    <radialGradient id="plate" cx=".45" cy=".4" r=".7">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcd8d0"/>
+    </radialGradient>
+    <g id="drum">
+      <path d="M0 0c30-34 92-36 110-4 14 26-8 58-46 60-26 2-36-6-50-12-12 10-30 10-36-2-6-12 6-26 22-42z" fill="url(#w)"/>
+      <path d="M30-6c20-14 50-16 66-4" stroke="#ffb27a" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/>
+    </g>
+    <g id="flat">
+      <rect x="-60" y="-28" width="120" height="56" rx="26" fill="url(#w)"/>
+      <path d="M-40-14h70" stroke="#ffb27a" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+    </g>
+  </defs>
+  <rect width="800" height="600" fill="#2d2b2a"/>
+  <g opacity=".12" fill="#fff"><circle cx="90" cy="80" r="3"/><circle cx="700" cy="520" r="3"/><circle cx="740" cy="90" r="2"/><circle cx="60" cy="520" r="2"/></g>
+  <ellipse cx="410" cy="318" rx="300" ry="255" fill="#000" opacity=".35"/>
+  <ellipse cx="400" cy="300" rx="300" ry="250" fill="url(#plate)"/>
+  <ellipse cx="400" cy="300" rx="250" ry="205" fill="none" stroke="#e6e1d8" stroke-width="4"/>
+  <g transform="translate(560 170) rotate(-15)">
+    <rect x="-24" y="-90" width="48" height="230" rx="18" fill="#8cc25a"/>
+    <path d="M-10-80v210M10-80v210" stroke="#b6dc8e" stroke-width="5"/>
+  </g>
+  <g transform="translate(620 230) rotate(-5)">
+    <rect x="-22" y="-80" width="44" height="210" rx="18" fill="#7cb64b"/>
+    <path d="M-8-70v190M8-70v190" stroke="#a9d47e" stroke-width="5"/>
+  </g>
+  <circle cx="230" cy="190" r="78" fill="#efe9dd" stroke="#cfc6b5" stroke-width="6"/>
+  <circle cx="230" cy="190" r="62" fill="#f6f2ea"/>
+  <g fill="#9fb4c6"><circle cx="210" cy="175" r="8"/><circle cx="250" cy="200" r="7"/><circle cx="225" cy="215" r="6"/><circle cx="252" cy="168" r="5"/></g>
+  <use href="#drum" transform="translate(250 330) rotate(-10)"/>
+  <use href="#drum" transform="translate(380 250) rotate(25)"/>
+  <use href="#drum" transform="translate(420 380) rotate(-30)"/>
+  <use href="#flat" transform="translate(330 430) rotate(15)"/>
+  <use href="#flat" transform="translate(480 300) rotate(-40)"/>
+  <use href="#flat" transform="translate(300 270) rotate(60)"/>
+  <use href="#flat" transform="translate(530 420) rotate(10)"/>
+  <g fill="#3c7f2d"><circle cx="360" cy="320" r="5"/><circle cx="450" cy="350" r="4"/><circle cx="320" cy="380" r="4"/><circle cx="500" cy="260" r="4"/></g>
+</svg>
