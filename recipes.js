@@ -407,8 +407,115 @@ const RECIPES = [
     ],
     tips: [
       "A mild, creamy blue cheese gives a gentler dip; a sharper aged one gives more bite.",
-      "Goes with the Crispy Baked Buffalo Wings. For a bar-style wing, cook them extra crispy and brush the sauce on each wing instead of drowning them.",
+      "Goes with any of the Bar-Bill style wings (Mild, Medium, Hot, Extra Hot or Honey Butter BBQ), or the Crispy Baked Buffalo Wings.",
       "Keeps about 5 days in the fridge.",
     ],
   },
 ];
+
+/* ---------- Bar-Bill style wings ----------
+   Five pages that share the same frying method; only the sauce changes.
+   Home versions built from the ingredient labels on Bar-Bill's bottled sauces. Amounts are estimates, not their kitchen recipe. */
+(function () {
+  const WINGS = { q: 20, unit: "", item: "chicken wing pieces (flats and drumettes)", note: "about 2 to 3 lb" };
+  const OIL = { unit: "", item: "Neutral frying oil (canola or peanut), as needed" };
+  const NOTE = "A home version built from the ingredient labels on Bar-Bill's bottled sauces. Not yet kitchen-tested, and the amounts are estimates, not Bar-Bill's own recipe.";
+  const FRY = [
+    "## Fry the wings",
+    "Pat the wings completely dry. For extra-crisp skin, refrigerate them uncovered on a rack over a tray for 4 to 12 hours first, then pat dry again.",
+    "Heat the oil to 350°F in a fryer or a deep, heavy pot. Never fill a pot more than half full, and fry in small batches.",
+    "Fry until deep golden and crisp, about 10 to 15 minutes. Check a few wings away from the bone: they must be at least 165°F, and about 175°F makes them more tender. Go by temperature and crispness, not just the timer.",
+    "## Sauce them Bar-Bill style",
+    "Drain on a rack about 1 minute. Brush warm sauce onto both sides of each wing instead of tossing them, starting with about 3 tbsp per 10 pieces. Add more to taste.",
+    "Serve right away with the Thick Blue Cheese Wing Dip and celery. You may have some sauce left over.",
+  ];
+  const TIPS = [
+    "Brushing the sauce on keeps the skin crisp. Tossing wings in a bowl of sauce softens them.",
+    "No fryer? Bake them the way the Crispy Baked Buffalo Wings recipe does, then brush on this sauce.",
+    "Margarine is what the bottled sauce lists. Butter works too but tastes a little richer.",
+  ];
+
+  function buffalo(id, heat, frank, marg, cayenne, blurb, about, extraTip) {
+    const sauce = [
+      { q: frank, unit: "cup", item: "Frank's RedHot Original cayenne pepper sauce" },
+      { q: marg, unit: "tbsp", item: "regular stick margarine", note: "about 80% fat" },
+      { q: 2, unit: "tbsp", item: "ketchup" },
+      { q: 2, unit: "tsp", item: "distilled white vinegar" },
+      { q: 1, unit: "tsp", item: "Worcestershire sauce" },
+      { q: 1, unit: "tsp", item: "dark brown sugar", note: "packed" },
+      { q: 1, unit: "tsp", item: "onion, grated very fine", note: "with its juice" },
+      { q: 0.25, unit: "tsp", item: "garlic, minced or grated very fine" },
+      { q: 0.25, unit: "tsp", item: "lemon juice" },
+      { unit: "", item: "Tiny pinch of ground nutmeg", note: "barely 1/64 tsp" },
+    ];
+    if (cayenne) sauce.push({ q: cayenne, unit: "tsp", item: "ground cayenne pepper" });
+    return {
+      id, name: heat + " Wings (Bar-Bill Style)", img: "img/wings-" + id.replace("barbill-", "") + ".svg", category: "Game day",
+      blurb, about, note: NOTE,
+      prep: 15, cook: 30, servings: 4, yields: "20 wing pieces, about 3/4 to 1 cup sauce",
+      ingredients: [
+        { group: "Wings", items: [WINGS, OIL] },
+        { group: heat + " sauce", items: sauce },
+        { group: "To serve", items: [{ unit: "", item: "Blue cheese dip and celery" }] },
+      ],
+      steps: [
+        "## Make the sauce",
+        "Put everything for the sauce except the margarine in a small saucepan." + (cayenne ? "" : " (No cayenne in the mild version.)"),
+        "Bring to a gentle simmer over low heat and cook 5 to 7 minutes, stirring, to soften the onion and garlic.",
+        "Take it off the heat. Once it stops bubbling, whisk in the margarine a tablespoon at a time. Blend briefly if you want it smooth. Keep it warm but don't let it boil.",
+        "Taste it on a cooked wing before adjusting. The nutmeg should be barely noticeable.",
+        ...FRY,
+      ],
+      tips: extraTip ? [extraTip, ...TIPS] : TIPS,
+    };
+  }
+
+  RECIPES.push(
+    buffalo("barbill-mild", "Mild", 0.25, 6, 0,
+      "The gentlest Bar-Bill style sauce, heavy on the butter.",
+      "Crispy fried wings brushed with a mild, buttery cayenne sauce. The most margarine and the least heat of the four levels.",
+      "Want a touch more heat? Move up to the Medium amounts of hot sauce."),
+    buffalo("barbill-medium", "Medium", 0.5, 4, 0.125,
+      "The classic Bar-Bill style sauce, closest to the bottled medium.",
+      "Crispy fried wings brushed with a medium cayenne-butter sauce. This is the base formula, worked out from the bottled medium sauce's ingredient list."),
+    buffalo("barbill-hot", "Hot", 0.5, 2, 0.75,
+      "A stronger cayenne bite with less butter to soften it.",
+      "Crispy fried wings brushed with a hot cayenne sauce. It's the medium recipe with less margarine and more ground cayenne."),
+    buffalo("barbill-extra-hot", "Extra Hot", 0.5, 1, 1.5,
+      "The hottest home version, with lots of cayenne.",
+      "Crispy fried wings brushed with the hottest sauce of the four. Very little margarine and a big dose of ground cayenne.",
+      "Cayenne strength varies by brand, so start with 1 tsp and work up to 1 1/2. Keep the cayenne dust away from your eyes."),
+    {
+      id: "barbill-honey-bbq", name: "Honey Butter BBQ Wings (Bar-Bill Style)", img: "img/wings-honey-bbq.svg", category: "Game day",
+      blurb: "Sweet, honey-forward BBQ with a rich finish and almost no heat.",
+      about: "Crispy fried wings brushed with a honey butter BBQ sauce: strong honey flavor, a rich finish, gentle smoke and very little heat. This is the plain version, with no Cajun seasoning.",
+      note: NOTE,
+      prep: 15, cook: 30, servings: 4, yields: "20 wing pieces, about 1 cup sauce",
+      ingredients: [
+        { group: "Wings", items: [WINGS, OIL] },
+        { group: "Honey butter BBQ sauce", items: [
+          { q: 0.5, unit: "cup", item: "Sweet Baby Ray's Original BBQ sauce" },
+          { q: 0.25, unit: "cup", item: "mild honey", note: "such as clover" },
+          { q: 3, unit: "tbsp", item: "regular stick margarine", note: "about 80% fat" },
+          { q: 1, unit: "tsp", item: "onion, grated very fine", note: "with its juice" },
+          { unit: "", item: "Small pinch of ground cayenne", note: "about 1/32 tsp" },
+          { unit: "", item: "1 to 2 drops liquid smoke", note: "optional; taste first" },
+        ]},
+        { group: "To serve", items: [{ unit: "", item: "Blue cheese dip and celery" }] },
+      ],
+      steps: [
+        "## Make the sauce",
+        "Put the BBQ sauce, honey, grated onion and cayenne in a small saucepan.",
+        "Warm over low heat and simmer gently 5 minutes, stirring often.",
+        "Take it off the heat and whisk in the margarine until smooth.",
+        "Taste before adding any liquid smoke, since the BBQ sauce already has smoke flavor. Keep warm for brushing.",
+        ...FRY,
+      ],
+      tips: [
+        "Why Sweet Baby Ray's? Its ingredient list closely matches the BBQ sauce listed in Bar-Bill's bottled Honey Butter BBQ. It's a good guess, not proof of what they use.",
+        "The bottled sauce lists margarine even though it's called honey butter.",
+        ...TIPS,
+      ],
+    }
+  );
+})();

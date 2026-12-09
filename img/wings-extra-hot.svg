@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <pattern id="paper" width="60" height="60" patternUnits="userSpaceOnUse">
+      <rect width="60" height="60" fill="#f7f2e8"/><rect width="30" height="30" fill="#c9382e"/><rect x="30" y="30" width="30" height="30" fill="#c9382e"/>
+    </pattern>
+    <radialGradient id="w" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#c8231a"/><stop offset=".6" stop-color="#8f120c"/><stop offset="1" stop-color="#5a0805"/></radialGradient>
+    <g id="drum">
+      <path d="M0 0c30-34 92-36 110-4 14 26-8 58-46 60-26 2-36-6-50-12-12 10-30 10-36-2-6-12 6-26 22-42z" fill="url(#w)"/>
+      <path d="M30-6c20-14 50-16 66-4" stroke="#ff7a5a" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/>
+    </g>
+    <g id="flat">
+      <rect x="-60" y="-28" width="120" height="56" rx="26" fill="url(#w)"/>
+      <path d="M-40-14h70" stroke="#ff7a5a" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+    </g>
+  </defs>
+  <rect width="800" height="600" fill="#232120"/>
+  <g opacity=".1" fill="#fff"><circle cx="70" cy="80" r="3"/><circle cx="720" cy="540" r="3"/><circle cx="60" cy="520" r="2"/></g>
+  <rect x="150" y="120" width="520" height="400" rx="40" fill="#000" opacity=".35" transform="translate(10 14)"/>
+  <rect x="150" y="120" width="520" height="400" rx="40" fill="#b23a2a"/>
+  <path d="M190 160h440v320h-440z" fill="url(#paper)" transform="rotate(-6 410 320)"/>
+  <use href="#drum" transform="translate(300 270) rotate(-10)"/><use href="#drum" transform="translate(430 230) rotate(25)"/><use href="#drum" transform="translate(470 350) rotate(-30)"/><use href="#flat" transform="translate(340 390) rotate(15)"/><use href="#flat" transform="translate(520 290) rotate(-40)"/><use href="#flat" transform="translate(280 330) rotate(60)"/><use href="#flat" transform="translate(400 320) rotate(10)"/><use href="#drum" transform="translate(560 380) rotate(30)"/>
+  
+  <g transform="translate(130 470) rotate(-25)"><rect x="-20" y="-110" width="40" height="220" rx="16" fill="#8cc25a"/><path d="M-7-100v200M7-100v200" stroke="#b6dc8e" stroke-width="5"/></g>
+  <g transform="translate(690 60) rotate(20)"><path d="M0 0c-6 0-10 4-10 10 0 20 8 40 30 52 6 3 10-2 8-7-12-18-14-34-14-48 0-4-6-7-14-7z" fill="#e3261b"/><path d="M-6 2c-2-8 2-14 10-16" stroke="#3f8a34" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(640 60) rotate(20)"><path d="M0 0c-6 0-10 4-10 10 0 20 8 40 30 52 6 3 10-2 8-7-12-18-14-34-14-48 0-4-6-7-14-7z" fill="#e3261b"/><path d="M-6 2c-2-8 2-14 10-16" stroke="#3f8a34" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(590 60) rotate(20)"><path d="M0 0c-6 0-10 4-10 10 0 20 8 40 30 52 6 3 10-2 8-7-12-18-14-34-14-48 0-4-6-7-14-7z" fill="#e3261b"/><path d="M-6 2c-2-8 2-14 10-16" stroke="#3f8a34" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(540 60) rotate(20)"><path d="M0 0c-6 0-10 4-10 10 0 20 8 40 30 52 6 3 10-2 8-7-12-18-14-34-14-48 0-4-6-7-14-7z" fill="#e3261b"/><path d="M-6 2c-2-8 2-14 10-16" stroke="#3f8a34" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+</svg>
