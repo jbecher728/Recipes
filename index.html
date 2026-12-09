@@ -62,7 +62,7 @@ function render() {
     const h = document.createElement("h2"); h.textContent = r.name;
     const p = document.createElement("p"); p.textContent = r.blurb;
     const meta = document.createElement("span"); meta.className = "meta";
-    meta.textContent = mins(r.prep + r.cook) + " · serves " + r.servings;
+    meta.textContent = mins(r.prep + r.cook + (r.chill || 0)) + " · serves " + r.servings;
     body.append(tag, h, p, meta);
     a.append(img, body); li.append(a); list.append(li);
   }

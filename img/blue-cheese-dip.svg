@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="dip" cx=".45" cy=".4" r=".7">
+      <stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#ece4d4"/>
+    </radialGradient>
+    <radialGradient id="bowl" cx=".4" cy=".35" r=".75">
+      <stop offset="0" stop-color="#4e6d8c"/><stop offset="1" stop-color="#2b4359"/>
+    </radialGradient>
+    <g id="crumb">
+      <path d="M-14-8l10-6 14 2 6 10-4 12-14 4-12-6z" fill="#f4efe2" stroke="#dcd3bf" stroke-width="2"/>
+      <circle cx="-3" cy="-2" r="3" fill="#7f97a8"/><circle cx="5" cy="5" r="2.5" fill="#5f7d8f"/>
+    </g>
+    <g id="wing">
+      <rect x="-50" y="-22" width="100" height="44" rx="21" fill="#d2441a"/>
+      <path d="M-32-10h56" stroke="#f08a4c" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+    </g>
+  </defs>
+  <rect width="800" height="600" fill="#2b2826"/>
+  <g opacity=".1" fill="#fff"><circle cx="80" cy="540" r="3"/><circle cx="730" cy="80" r="3"/></g>
+  <g transform="translate(150 470) rotate(-20)">
+    <rect x="-24" y="-150" width="48" height="300" rx="20" fill="#8cc25a"/>
+    <path d="M-10-140v280M10-140v280" stroke="#b6dc8e" stroke-width="5"/>
+  </g>
+  <g transform="translate(220 500) rotate(-8)">
+    <rect x="-22" y="-140" width="44" height="280" rx="18" fill="#7cb64b"/>
+    <path d="M-8-130v260M8-130v260" stroke="#a9d47e" stroke-width="5"/>
+  </g>
+  <use href="#wing" transform="translate(640 470) rotate(-25)"/>
+  <use href="#wing" transform="translate(690 390) rotate(15)"/>
+  <use href="#wing" transform="translate(600 540) rotate(5)"/>
+  <ellipse cx="410" cy="300" rx="215" ry="210" fill="#000" opacity=".35"/>
+  <circle cx="400" cy="285" r="205" fill="url(#bowl)"/>
+  <circle cx="400" cy="285" r="170" fill="#22364a"/>
+  <circle cx="400" cy="285" r="162" fill="url(#dip)"/>
+  <path d="M300 240c40-40 140-44 190-10M290 310c60 30 150 34 210 0" stroke="#e4dac6" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <use href="#crumb" transform="translate(360 230)"/><use href="#crumb" transform="translate(450 260) rotate(40)"/>
+  <use href="#crumb" transform="translate(330 320) rotate(-30)"/><use href="#crumb" transform="translate(430 340) rotate(70)"/>
+  <use href="#crumb" transform="translate(400 280) rotate(15)"/><use href="#crumb" transform="translate(480 310) rotate(-50)"/>
+  <use href="#crumb" transform="translate(320 270) rotate(100)"/><use href="#crumb" transform="translate(390 200) rotate(-80)"/>
+  <g fill="#2f2f2f"><circle cx="370" cy="260" r="2"/><circle cx="420" cy="310" r="2"/><circle cx="350" cy="350" r="2"/><circle cx="460" cy="230" r="2"/><circle cx="410" cy="360" r="2"/></g>
+</svg>
