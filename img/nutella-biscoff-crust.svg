@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="crust" cx=".45" cy=".4" r=".7">
+      <stop offset="0" stop-color="#6b3a1e"/><stop offset=".8" stop-color="#4e2812"/><stop offset="1" stop-color="#3a1c0c"/>
+    </radialGradient>
+    <radialGradient id="rim" cx=".5" cy=".5" r=".55">
+      <stop offset=".85" stop-color="#5a2f15"/><stop offset="1" stop-color="#7a4520"/>
+    </radialGradient>
+    <g id="cookie">
+      <rect x="-34" y="-24" width="68" height="48" rx="6" fill="#c9843f"/>
+      <rect x="-28" y="-18" width="56" height="36" rx="4" fill="none" stroke="#a8652a" stroke-width="3"/>
+      <g fill="#a8652a"><circle cx="-14" cy="0" r="3"/><circle cx="0" cy="0" r="3"/><circle cx="14" cy="0" r="3"/></g>
+    </g>
+  </defs>
+  <rect width="800" height="600" fill="#efe6d6"/>
+  <g opacity=".06" fill="#4e2812"><circle cx="90" cy="520" r="60"/><circle cx="740" cy="80" r="50"/></g>
+  <ellipse cx="370" cy="322" rx="225" ry="215" fill="#000" opacity=".18"/>
+  <circle cx="360" cy="300" r="220" fill="#d3d8dc"/>
+  <circle cx="360" cy="300" r="206" fill="#aeb5bb"/>
+  <circle cx="360" cy="300" r="196" fill="url(#rim)"/>
+  <circle cx="360" cy="300" r="168" fill="url(#crust)"/>
+  <g fill="#8a5428" opacity=".55">
+    <circle cx="300" cy="240" r="5"/><circle cx="410" cy="260" r="4"/><circle cx="350" cy="350" r="5"/><circle cx="430" cy="360" r="4"/>
+    <circle cx="280" cy="320" r="4"/><circle cx="380" cy="200" r="4"/><circle cx="460" cy="300" r="5"/><circle cx="330" cy="410" r="4"/>
+  </g>
+  <path d="M260 220c50-40 150-44 200 0" stroke="#7f4a22" stroke-width="7" fill="none" stroke-linecap="round" opacity=".6"/>
+  <g transform="translate(650 200)">
+    <ellipse cx="0" cy="70" rx="70" ry="14" fill="#000" opacity=".15"/>
+    <path d="M-55-20h110v80c0 12-10 18-22 18h-66c-12 0-22-6-22-18z" fill="#f4efe6"/>
+    <path d="M-55 10h110v26h-110z" fill="#5a2f15"/>
+    <rect x="-60" y="-40" width="120" height="24" rx="8" fill="#fbfaf7"/>
+    <path d="M-30-48c10-18 40-18 50 0" fill="#5a2f15"/>
+  </g>
+  <use href="#cookie" transform="translate(640 400) rotate(-12)"/>
+  <use href="#cookie" transform="translate(690 470) rotate(18)"/>
+  <use href="#cookie" transform="translate(610 500) rotate(-30)"/>
+  <g fill="#c9843f"><circle cx="560" cy="470" r="5"/><circle cx="580" cy="520" r="4"/><circle cx="700" cy="530" r="5"/><circle cx="735" cy="420" r="4"/></g>
+</svg>

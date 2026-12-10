@@ -328,7 +328,7 @@ const RECIPES = [
       "Alcohol: the topping alone holds nearly 7 standard drinks of uncooked bourbon, and the filling starts with about 2 1/2 more before cooking (assuming 80 proof). Adults only, and tell guests.",
       "Make-ahead plan: Sunday, make and shape the dough and freeze it. Wednesday, bake the crust and top and cook the filling. Thursday, coat the crust, fill and add the top right before serving.",
       "If you freeze the raw apples ahead, leave out the cornstarch and bourbon until you cook them.",
-      "Want a different crust? The Caramel Apple Cookie Pie Crust is a variation with caramel chips and dried apple folded into the bottom.",
+      "Want a different crust? Try the Caramel Apple Cookie Pie Crust (caramel chips and dried apple) or the Nutella Biscoff Pie Crust (lightly baked).",
       "Keep the pie and topping refrigerated and don't leave them out more than 2 hours.",
     ],
   },
@@ -409,6 +409,39 @@ const RECIPES = [
       "A mild, creamy blue cheese gives a gentler dip; a sharper aged one gives more bite.",
       "Goes with any of the Bar-Bill style wings (Mild, Medium, Hot, Extra Hot or Honey Butter BBQ), or the Crispy Baked Buffalo Wings.",
       "Keeps about 5 days in the fridge.",
+    ],
+  },
+
+  {
+    id: "nutella-biscoff-crust", name: "Nutella Biscoff Pie Crust", img: "img/nutella-biscoff-crust.svg", category: "Dessert",
+    blurb: "A rich chocolate-hazelnut cookie crust with no butter and no added sugar.",
+    about: "Lotus Biscoff crumbs held together with Nutella instead of butter. You get chocolate-hazelnut richness with caramelized, lightly spiced undertones. It's denser than a butter crust and firms up more in the fridge.",
+    prep: 15, cook: 0, chill: 120, servings: 8, yields: "one 9-inch pie crust", scale: false,
+    note: "An experimental ratio, not yet tested. Check the texture before you press it into the pan. Nutella is high in sugar, so don't bake it long; your caramel cookie crust went hard fast for the same reason.",
+    ingredients: [
+      { group: "Crust", items: [
+        { q: 200, unit: "g", item: "Lotus Biscoff cookies", note: "about 26 cookies" },
+        { q: 0.33, unit: "cup", item: "Nutella", note: "100 g, plus a little extra in case it's crumbly" },
+        { q: 0.125, unit: "tsp", item: "salt" },
+        { q: 0.25, unit: "tsp", item: "cinnamon", note: "optional" },
+      ]},
+    ],
+    steps: [
+      "## Make the crust",
+      "Crush the Biscoff cookies into very fine crumbs (a food processor, or a zip bag and a rolling pin).",
+      "Microwave the Nutella 15 to 20 seconds to soften it.",
+      "Mix the Nutella, cookie crumbs, salt and cinnamon (if using) until evenly combined.",
+      "Squeeze a little between your fingers. It should hold together without being too sticky. If it's crumbly, add more Nutella 1 teaspoon at a time.",
+      "Press it evenly into a 9-inch pie pan, about 1/8 to 3/16 inch thick, up the sides too.",
+      "## Finish it (pick one)",
+      "No-bake (best for cheesecake): refrigerate 2 hours. It sets firm and slightly chewy.",
+      "Lightly baked (best for the Bourbon Apple Pie): bake at 325°F for just 6 to 8 minutes for a slightly toasted, firmer crust. Don't go longer. Cool completely before filling.",
+      "In a hurry: freeze 20 to 30 minutes, until firm enough to fill right away.",
+    ],
+    tips: [
+      "Use it in place of the crust in the Evan Williams 1783 Bourbon Cheesecake (no-bake) or the Bourbon Apple Pie (lightly baked).",
+      "It firms up a lot in the fridge. Let a chilled pie sit out 10 minutes before slicing so the crust cuts cleanly.",
+      "No butter or extra sugar is needed; the Nutella does both jobs.",
     ],
   },
 ];
