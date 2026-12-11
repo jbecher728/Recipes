@@ -27,6 +27,7 @@
 
 <footer>More recipes on the way.</footer>
 
+<script src="crusts.js"></script>
 <script src="recipes.js"></script>
 <script>
 const mins = m => m >= 60 ? Math.floor(m / 60) + " hr" + (m % 60 ? " " + (m % 60) + " min" : "") : m + " min";
@@ -50,7 +51,7 @@ function render() {
   const list = document.getElementById("cards");
   list.innerHTML = "";
   const shown = RECIPES.filter(r => (cat === "All" || r.category === cat) && (!term ||
-    [r.name, r.blurb, r.category, ...r.ingredients.flatMap(g => g.items.map(i => i.item))].join(" ").toLowerCase().includes(term)));
+    [r.name, r.blurb, r.category, ...r.ingredients.flatMap(g => (g.items || []).map(i => i.item)), ...(r.crust ? r.crust.options.map(o => CRUSTS[o].name) : [])].join(" ").toLowerCase().includes(term)));
   for (const r of shown) {
     const li = document.createElement("li");
     const a = document.createElement("a");

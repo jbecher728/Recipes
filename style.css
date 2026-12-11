@@ -79,13 +79,20 @@ ol.steps li.head::before{display:none}
 .callout{background:#fff3dc;border:1px solid #f0cf8f;border-left:5px solid var(--gold);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:.92rem}
 ol.steps li.done::before{content:"✓";background:#5b8a3c}
 .hint{color:var(--muted);font-size:.82rem;margin:0}
+.crust-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.crust-opt{display:flex;flex-direction:column;gap:2px;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;cursor:pointer;color:var(--ink);min-height:44px}
+.crust-opt strong{font-size:.95rem}
+.crust-opt span{font-size:.78rem;color:var(--muted);line-height:1.3}
+.crust-opt[aria-checked="true"]{border-color:var(--accent);background:#fff1e6;box-shadow:0 0 0 1px var(--accent) inset}
+.pecan-toggle{display:flex;gap:12px;align-items:center;padding:12px 14px;margin:10px 0 0;background:var(--soft);border-radius:14px;cursor:pointer;font-weight:600}
+.pecan-toggle input{width:22px;height:22px;accent-color:var(--accent);flex:none}
 ul.tips{margin:0;padding-left:20px}
 ul.tips li{margin:6px 0}
 .missing{color:#fbf1e2;text-align:center;padding:60px 16px}
 
 @media print{
   html,body{background:#fff}
-  .bar,.actions,.serv button,.hint,footer{display:none}
+  .bar,.actions,.serv button,.hint,footer,.crust-opt[aria-checked="false"],.pecan-toggle{display:none}
   .hero img{max-height:220px;box-shadow:none}
   .sheet{margin:0;padding:10px 0}
   ol.steps li{break-inside:avoid;border:none;padding-left:44px}

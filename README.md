@@ -8,4 +8,5 @@ Live at `https://jbecher728.github.io/Recipes/` once GitHub Pages is on (**Setti
 
 1. Put a picture in `img/` (`.svg`, `.jpg` or `.png`, about 4:3).
 2. Open `recipes.js`, copy an existing entry, give it a new `id`, and fill in the fields (the comment at the top explains each one).
-3. Commit. It shows up on the home page automatically, and its own page is `recipe.html?id=<id>`.
+3. For a pie or cheesecake, add a `crust` field to offer the crusts in `crusts.js` (pecans are an optional toggle on every crust).
+4. Commit. It shows up on the home page automatically, and its own page is `recipe.html?id=<id>`.
