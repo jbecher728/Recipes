@@ -93,7 +93,7 @@ if (!r) {
   document.title = r.name + " · Recipes";
   let servings = r.servings;
 
-  const hero = el("div", "hero"); const hi = el("img"); hi.src = r.img; hi.alt = r.name; hero.append(hi);
+  const hero = el("div", "hero"); const hi = el("img"); hi.src = r.img; if (r.imgPos) hi.style.objectPosition = r.imgPos; hi.alt = r.name; hero.append(hi);
   const sheet = el("article", "sheet");
   sheet.append(el("span", "tag", r.category), el("h1", null, r.name), el("p", "about", r.about));
 

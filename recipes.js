@@ -4,7 +4,7 @@
    Its page is recipe.html?id=<id>.
 
    Fields:
-     id, name, img, category, blurb (one line for the card), about (a sentence or two for the page),
+     id, name, img, imgPos (optional, e.g. "70% 50%" to keep the right side of a wide photo in view), category, blurb (one line for the card), about (a sentence or two for the page),
      prep / cook / chill (minutes; chill is optional), servings (number), yields (optional text, e.g. "about 12 pancakes"),
      scale: false      (optional; hides the servings dial for things like a single pie)
      note: "..."       (optional; a highlighted heads-up near the top of the page)
@@ -178,7 +178,7 @@ const RECIPES = [
     ],
   },
   {
-    id: "bourbon-cheesecake", name: "Evan Williams 1783 Bourbon Cheesecake", img: "img/bourbon-cheesecake.jpg", category: "Dessert",
+    id: "bourbon-cheesecake", name: "Evan Williams 1783 Bourbon Cheesecake", img: "img/bourbon-cheesecake.jpg", imgPos: "68% 50%", category: "Dessert",
     blurb: "No-bake bourbon cheesecake with your choice of crust and a maple-pecan topping.",
     about: "A no-bake cheesecake flavored with Evan Williams 1783 (90 proof), on your choice of three crusts, with or without toasted pecans. It's finished with a salted maple-bourbon pecan topping and optional mascarpone cream.",
     prep: 45, cook: 20, chill: 600, servings: 8, yields: "one 9-inch cheesecake, 8 slices", scale: false,
