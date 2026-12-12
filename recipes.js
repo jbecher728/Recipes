@@ -178,7 +178,7 @@ const RECIPES = [
     ],
   },
   {
-    id: "bourbon-cheesecake", name: "Evan Williams 1783 Bourbon Cheesecake", img: "img/bourbon-cheesecake.jpg", imgPos: "68% 50%", category: "Dessert",
+    id: "bourbon-cheesecake", name: "Evan Williams 1783 Bourbon Cheesecake", img: "img/bourbon-cheesecake.jpg", imgPos: "95% 50%", category: "Dessert",
     blurb: "No-bake bourbon cheesecake with your choice of crust and a maple-pecan topping.",
     about: "A no-bake cheesecake flavored with Evan Williams 1783 (90 proof), on your choice of three crusts, with or without toasted pecans. It's finished with a salted maple-bourbon pecan topping and optional mascarpone cream.",
     prep: 45, cook: 20, chill: 600, servings: 8, yields: "one 9-inch cheesecake, 8 slices", scale: false,
