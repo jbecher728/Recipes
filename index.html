@@ -29,9 +29,14 @@
 
 <script src="crusts.js"></script>
 <script src="recipes.js"></script>
+<script src="more-sauces.js"></script>
+<script src="more-mains.js"></script>
+<script src="more-sweets.js"></script>
+<script src="more-drinks.js"></script>
 <script>
 const mins = m => m >= 60 ? Math.floor(m / 60) + " hr" + (m % 60 ? " " + (m % 60) + " min" : "") : m + " min";
-const cats = ["All", ...new Set(RECIPES.map(r => r.category))];
+const ORDER = ["Dinner", "Game day", "Wild game", "Sides", "Breakfast", "Dessert", "Sauces & dips", "Drinks", "Pickling & canning"];
+const cats = ["All", ...[...new Set(RECIPES.map(r => r.category))].sort((a, b) => (ORDER.indexOf(a) + 99) % 99 - (ORDER.indexOf(b) + 99) % 99)];
 let cat = "All";
 
 const chips = document.getElementById("chips");

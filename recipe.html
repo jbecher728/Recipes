@@ -14,6 +14,10 @@
 
 <script src="crusts.js"></script>
 <script src="recipes.js"></script>
+<script src="more-sauces.js"></script>
+<script src="more-mains.js"></script>
+<script src="more-sweets.js"></script>
+<script src="more-drinks.js"></script>
 <script>
 /* One page for every recipe; which one comes from ?id= (see recipes.js). */
 const id = new URLSearchParams(location.search).get("id");
@@ -96,6 +100,7 @@ if (!r) {
   const hero = el("div", "hero"); const hi = el("img"); hi.src = r.img; if (r.imgPos) hi.style.objectPosition = r.imgPos; hi.alt = r.name; hero.append(hi);
   const sheet = el("article", "sheet");
   sheet.append(el("span", "tag", r.category), el("h1", null, r.name), el("p", "about", r.about));
+  if (r.source) sheet.append(el("p", "source", "Source: " + r.source));
 
   const stats = el("dl", "stats");
   const chill = r.chill || 0;
@@ -222,6 +227,15 @@ if (!r) {
   if (r.tips && r.tips.length) {
     sheet.append(el("h2", "sec", "Tips"));
     const ul = el("ul", "tips"); r.tips.forEach(t => ul.append(el("li", null, t))); sheet.append(ul);
+  }
+
+  /* More like this: other recipes in the same family. */
+  const kin = r.family ? RECIPES.filter(x => x.family === r.family && x.id !== r.id) : [];
+  if (kin.length) {
+    sheet.append(el("h2", "sec", "More like this"));
+    const box = el("div", "kin");
+    for (const k of kin) { const a = el("a", "chip kin-chip", k.name); a.href = "recipe.html?id=" + encodeURIComponent(k.id); box.append(a); }
+    sheet.append(box);
   }
 
   page.append(hero, sheet);
