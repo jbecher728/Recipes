@@ -178,9 +178,9 @@ const RECIPES = [
     ],
   },
   {
-    id: "bourbon-cheesecake", name: "Evan Williams 1783 Bourbon Cheesecake", img: "img/bourbon-cheesecake.jpg", imgPos: "68% 50%", category: "Dessert",
+    id: "bourbon-cheesecake", name: "Evan Williams 1791 Bourbon Cheesecake", img: "img/bourbon-cheesecake.jpg", imgPos: "68% 50%", category: "Dessert",
     blurb: "No-bake bourbon cheesecake with your choice of crust and a maple-pecan topping.",
-    about: "A no-bake cheesecake flavored with Evan Williams 1783 (90 proof), on your choice of three crusts, with or without toasted pecans. It's finished with a salted maple-bourbon pecan topping and optional mascarpone cream.",
+    about: "A no-bake cheesecake flavored with Evan Williams 1791 (90 proof), on your choice of three crusts, with or without toasted pecans. It's finished with a salted maple-bourbon pecan topping and optional mascarpone cream.",
     prep: 45, cook: 20, chill: 600, servings: 8, yields: "one 9-inch cheesecake, 8 slices", scale: false,
     note: "Too much bourbon in the filling can keep the gelatin from setting, so this uses the safer 1 to 2 fl oz, with any extra served on the side.",
     crust: { use: "cheesecake", options: ["nutella-biscoff", "biscoff", "graham"], default: "nutella-biscoff", pecans: true, toppingPecans: 0.5,
@@ -197,7 +197,7 @@ const RECIPES = [
         { q: 2.5, unit: "tsp", item: "unflavored gelatin", note: "about 8 g" },
         { q: 3, unit: "tbsp", item: "cold water", note: "for the gelatin" },
         { q: 1, unit: "cup", item: "heavy cream, cold" },
-        { q: 2, unit: "fl oz", item: "Evan Williams 1783 bourbon", note: "1 to 2 fl oz; more can stop it setting" },
+        { q: 2, unit: "fl oz", item: "Evan Williams 1791 bourbon", note: "1 to 2 fl oz; more can stop it setting" },
         { q: 2, unit: "tbsp", item: "Nutella", note: "optional, for a swirl" },
       ]},
       { group: "Salted maple-bourbon pecan topping", items: [
@@ -370,7 +370,7 @@ const RECIPES = [
     ingredients: [{ crust: true }],
     steps: ["{{crust}}"],
     tips: [
-      "It's the default crust on the Evan Williams 1783 Bourbon Cheesecake (no-bake) and a choice on the Bourbon Apple Pie (lightly baked).",
+      "It's the default crust on the Evan Williams 1791 Bourbon Cheesecake (no-bake) and a choice on the Bourbon Apple Pie (lightly baked).",
       "It firms up a lot in the fridge. Let a chilled pie sit out 10 minutes before slicing so the crust cuts cleanly.",
       "No butter or extra sugar is needed; the Nutella does both jobs.",
     ],
